@@ -213,3 +213,30 @@ h1 {
 .order-pay {
     background-color: #FF7C00 ;
 }
+
+.toast-container{
+    position: fixed;
+    top: 1rem;
+    right: 50%;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.toast{
+    width:8rem;
+    min-height:3rem;
+    padding: 5px;
+    border-radius: 10px;
+}
+
+.successful-toast{
+    background-color:#038857;
+    color: #fff;
+}
+
+.failed-toast{
+    background-color: red;
+    color: #fff;
+}
