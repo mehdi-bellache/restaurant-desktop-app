@@ -5,12 +5,23 @@ import url from "url";
 const app = electron.app;
 const BrowserWindow = electron.BrowserWindow;
 
+const __filename = url.fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 let win;
 
 function createWindow() {
-  win = new BrowserWindow();
+  win = new BrowserWindow({
+    webPreferences: {
+      preload: path.join(__dirname, "preload.cjs"),
+    },
+  });
   // to load a local HTML file
-  win.loadFile("index.html");
+  win.loadFile(path.join(__dirname, "index.html"));
+
+  win.on("closed", () => {
+    win = null;
+  });
 }
 
 app.on("ready", createWindow);
@@ -23,12 +34,13 @@ const options = {
   usePrinterDefaultPageSize: true,
 };
 
+const ipcMain = electron.ipcMain;
 ipcMain.handle("send-to-kitchen", async () => {
-  // 1. créer la fenêtre du ticket avec les données de `order`
-  const window = createWindowForKitchenTicket();
+  let window;
   try {
-    // 2. imprimer
+    window = await createWindowForKitchenTicket();
     const result = await printKitchenTicket(window);
+    return result;
   } catch (e) {
     return { success: false, error: String(e) };
   } finally {
@@ -38,7 +50,7 @@ ipcMain.handle("send-to-kitchen", async () => {
 
 async function createWindowForKitchenTicket() {
   const window = new BrowserWindow({ show: false });
-  await window.loadFile("kitchenReceipt.html");
+  await window.loadFile(path.join(__dirname, "kitchenReceipt.html"));
   return window;
 }
 
@@ -51,7 +63,3 @@ async function printKitchenTicket(window) {
     });
   });
 }
-
-win.on("closed", () => {
-  win = null;
-});
