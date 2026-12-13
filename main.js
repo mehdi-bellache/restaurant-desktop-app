@@ -47,7 +47,7 @@ ipcMain.handle("send-to-kitchen", async () => {
   let window;
   try {
     window = await createWindowForKitchenTicket();
-    const result = await printKitchenTicket(window);
+    const result = await printKitchenTickets(window, kitchenPrinters);
     return result;
   } catch (e) {
     return { success: false, error: String(e) };
@@ -62,8 +62,15 @@ async function createWindowForKitchenTicket() {
   return window;
 }
 
-// the problem here is that how we are going to work if we will return a lot of promises we have to receive each one of them and return a result(toast) of each one of them.
-async function printKitchenTicket(window, kitchenPrinter) {
+async function printKitchenTickets(window, kitchenPrinters) {
+  let result = [];
+  kitchenPrinters.forEach(async (kitchenPrinter) => {
+    result.push(await printKitchenTicket(window, kitchenPrinter));
+  });
+  return result;
+}
+
+function printKitchenTicket(window, kitchenPrinter) {
   const contents = window.webContents;
 
   options.deviceName = kitchenPrinter.name;
@@ -77,12 +84,4 @@ async function printKitchenTicket(window, kitchenPrinter) {
       });
     });
   });
-}
-
-async function printKitchenTickets(window) {
-  let result = [];
-  kitchenPrinters.forEach((kitchenPrinter) => {
-    result += printKitchenTicket(window, kitchenPrinter);
-  });
-  return result;
 }
