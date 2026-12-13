@@ -21,24 +21,6 @@ export function setupSendToKitchenButton() : void{
 // I can create two sub functions one is createSuccessfulToast and the other one is createFailedToast.
 // for the failed toast when it will be clicked i should delete it.
 
-function createSuccessfulToast(toastContainer : Element) : void{
-  const span = document.createElement("span");
-  span.textContent = `Printing is successful`;
-  span.className = `toast successful-toast`;
-  toastContainer.append(span);
-  setTimeout(function(){
-    span.remove();
-  }, 3000);
-} 
-
-
-function createFailedToast(toastContainer : Element, message : any) : void{
-  const span = document.createElement("span");
-  span.textContent = `Printing is failed, Reason : ${message.failedReason}`;
-  span.className = `toast failed-toast`;
-  toastContainer.append(span);
-} 
-
 function createToast(message : any){
   let toastContainer = document.querySelector('.js-toast-container') ;
   if(toastContainer){
@@ -49,5 +31,33 @@ function createToast(message : any){
       createFailedToast(toastContainer, message);
     }
   }
+}
 
+function createSuccessfulToast(toastContainer : Element) : void{
+  const span = document.createElement("span");
+  span.textContent = `Printing is successful`;
+  span.className = `toast successful-toast js-toast`;
+  toastContainer.append(span);
+  setTimeout(function(){
+    span.remove();
+  }, 3000);
+} 
+
+
+function createFailedToast(toastContainer : Element, message : any) : void{
+  const span = document.createElement("span");
+  span.textContent = `Printing is failed, Reason : ${message.failedReason}`;
+  span.className = `toast failed-toast js-toast`;
+  toastContainer.append(span);
+} 
+
+export function setupToasts(){
+  const toasts = document.querySelectorAll<HTMLElement>('.js-toast');
+  if(toasts){
+    toasts.forEach((toast) =>{
+      toast.addEventListener('click', () =>{
+        toast.remove();
+      })
+    })
+  }
 }
