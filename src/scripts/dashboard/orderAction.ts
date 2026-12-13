@@ -49,12 +49,10 @@ function createFailedToast(toastContainer : Element, message : any) : void{
 } 
 
 export function setupToasts(){
-  const toasts = document.querySelectorAll<HTMLElement>('.js-toast');
-  if(toasts){
-    toasts.forEach((toast) =>{
-      toast.addEventListener('click', () =>{
-        toast.remove();
-      })
-    })
-  }
+  const toastContainer = document.querySelector<HTMLElement>('.js-toast-container');
+
+  toastContainer?.addEventListener('click', (event)=>{
+    const toast = (event.target as HTMLElement).closest<HTMLElement>('.js-toast');
+    toast?.remove();
+  })
 }
