@@ -214,21 +214,27 @@ h1 {
     background-color: #FF7C00 ;
 }
 
+
 .toast-container{
     position: fixed;
     top: 1rem;
     right: 50%;
+    max-height:30vh;
+    overflow-y: auto;
     z-index: 1000;
     display: flex;
     flex-direction: column;
     gap: .5rem;
+    scrollbar-width: thin;
+    scrollbar-color: #888 transparent;
 }
 
 .toast{
-    width:8rem;
+    width:10rem;
     min-height:3rem;
     padding: 5px;
     border-radius: 10px;
+    cursor: pointer;
 }
 
 .successful-toast{

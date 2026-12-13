@@ -26,10 +26,16 @@ function createWindow() {
 
 app.on("ready", createWindow);
 
+// First thing first
+// i have to disable the button after the clicking until the answer is back.
+// I have to test using pdf to see if the ticket is good or not.
+// i need to have a variable that will contain the names of printers associated to the kitchen.
+// we can even return an answer like there is no printer attached to the kitchen (in case we didn't attach any printer.)
+
 const options = {
   silent: true,
   printBackground: false,
-  deviceName: "Brother_QL_820NWB",
+  // deviceName: "Brother_QL_820NWB",
   color: false,
   usePrinterDefaultPageSize: true,
 };
