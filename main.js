@@ -65,12 +65,16 @@ async function createWindowForKitchenTicket() {
 // the problem here is that how we are going to work if we will return a lot of promises we have to receive each one of them and return a result(toast) of each one of them.
 async function printKitchenTicket(window, kitchenPrinter) {
   const contents = window.webContents;
+
   options.deviceName = kitchenPrinter.name;
 
   return new Promise((resolve) => {
     window.webContents.print(options, (success, failureReason) => {
-      resolve({ success: success, error: success ? undefined : failureReason });
-      resolve({ printer : success: success, error: success ? undefined : failureReason });
+      resolve({
+        printer: kitchenPrinter.label,
+        success: success,
+        error: success ? undefined : failureReason,
+      });
     });
   });
 }
