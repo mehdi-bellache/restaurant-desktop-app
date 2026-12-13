@@ -18,9 +18,6 @@ export function setupSendToKitchenButton() : void{
   }
 }
 
-// I can create two sub functions one is createSuccessfulToast and the other one is createFailedToast.
-// for the failed toast when it will be clicked i should delete it.
-
 function createToast(message : any){
   let toastContainer = document.querySelector('.js-toast-container') ;
   if(toastContainer){

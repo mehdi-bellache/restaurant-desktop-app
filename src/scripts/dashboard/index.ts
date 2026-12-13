@@ -5,7 +5,7 @@ import {renderOrder} from "./orderView.js" ;
 import {renderOrderSummary} from "./orderSummary.js" ;
 import { renderMenuTypes } from "./menuTypeView.js"; 
 import { menuTypes } from "../../data/menuTypes.js";
-import { setupSendToKitchenButton } from "./orderAction.js";
+import { setupSendToKitchenButton, setupToasts } from "./orderAction.js";
 
 
 // il me faut des lignes de commentaires pour expliquer les trucs qui ont l'aire d'aitre un peu complique a comprendre.
@@ -107,3 +107,5 @@ setupOrderItemPlus();
 renderOrderSummary();
 
 setupSendToKitchenButton();
+
+setupToasts();
