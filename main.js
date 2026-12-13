@@ -2,6 +2,8 @@ import electron from "electron";
 import path from "path";
 import url from "url";
 
+import { kitchenPrinters } from "./dist/src/data/printers.js";
+
 const app = electron.app;
 const BrowserWindow = electron.BrowserWindow;
 
@@ -60,12 +62,23 @@ async function createWindowForKitchenTicket() {
   return window;
 }
 
-async function printKitchenTicket(window) {
+// the problem here is that how we are going to work if we will return a lot of promises we have to receive each one of them and return a result(toast) of each one of them.
+async function printKitchenTicket(window, kitchenPrinter) {
   const contents = window.webContents;
+  options.deviceName = kitchenPrinter.name;
 
   return new Promise((resolve) => {
     window.webContents.print(options, (success, failureReason) => {
-      resolve({ success, error: success ? undefined : failureReason });
+      resolve({ success: success, error: success ? undefined : failureReason });
+      resolve({ printer : success: success, error: success ? undefined : failureReason });
     });
   });
+}
+
+async function printKitchenTickets(window) {
+  let result = [];
+  kitchenPrinters.forEach((kitchenPrinter) => {
+    result += printKitchenTicket(window, kitchenPrinter);
+  });
+  return result;
 }

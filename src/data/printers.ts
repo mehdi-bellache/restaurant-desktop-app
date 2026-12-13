@@ -1,15 +1,18 @@
-export interface printer{
-    name : string
+export interface Printer{
+    name : string,
+    label : string
 }
 
 
-export const kitchenPrinters : printer[] = [{
-    name : "Brother_QL_820NWB"
+export const kitchenPrinters : Printer[] = [{
+    name : "Brother_QL_820NWB",
+    label : "kitchen 1"
 },
 {
-    name : "Brother_QL_820NWB"
+    name : "Brother_QL_820NWB",
+    label : "kitchen 2"
 }]
 
 
 
-export const receiptPrinters : printer[] = []
+export const receiptPrinters : Printer[] = []
