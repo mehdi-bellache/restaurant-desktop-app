@@ -14,5 +14,4 @@ export const kitchenPrinters : Printer[] = [{
 }]
 
 
-
 export const receiptPrinters : Printer[] = []

@@ -19,10 +19,16 @@ export function setupSendToKitchenButton() : void{
     orderKitchen.addEventListener('click', async function(){
       // orderKitchen.disabled = true ;
       const results : PrintResult[] = await window.api.sendToKitchen();
-      console.log(results);
-      results.forEach(result =>{
-        createToast(result);
-      })
+      if(results.length === 0){
+        let toastContainer = document.querySelector('.js-toast-container') ;
+        if(toastContainer)
+          createFailedToast(toastContainer, {printer : "Kitchen", success : false, error : "No printer is attached to kitchen."});
+      }
+      else{
+        results.forEach(result =>{
+          createToast(result);
+        })
+      }
     })
   }
 }
@@ -49,15 +55,13 @@ function createSuccessfulToast(toastContainer : Element, message : PrintResult) 
   }, 3000);
 }
 
-
 function createFailedToast(toastContainer : Element, message : PrintResult) : void{
   const span = document.createElement("span");
-  span.textContent = `Printing is failed, Reason : ${message.error}`;
   // ?? triggers only on null or undefined.
   span.textContent = `${message.printer}: failed to send (${message.error ?? 'Unknown error'})`;
   span.className = `toast failed-toast js-toast`;
   toastContainer.append(span);
-} 
+}
 
 export function setupToasts() : void{
   const toastContainer = document.querySelector<HTMLElement>('.js-toast-container');
