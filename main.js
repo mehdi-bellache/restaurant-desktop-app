@@ -61,6 +61,7 @@ async function createWindowForKitchenTicket() {
 
 async function printKitchenTickets(window, kitchenPrinters) {
   let results = [];
+  // foreach is strictly synchronous.
   for (const kitchenPrinter of kitchenPrinters) {
     const result = await printKitchenTicket(window, kitchenPrinter);
     results.push(result);

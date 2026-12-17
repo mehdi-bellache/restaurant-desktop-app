@@ -10,7 +10,6 @@ interface PrintResult {
   error? : string
 }
 
-// i have to change the mesages that i show (Printing is successful) instead i have to show something like : message.printer : ticket sent
 
 // apres que le boutton soit disabled je dois changer le style du boutton et meme je peux changer le text du boutton.
 // value ="disable" disabled
@@ -32,7 +31,7 @@ function createToast(message : PrintResult){
   let toastContainer = document.querySelector('.js-toast-container') ;
   if(toastContainer){
     if(message.success){
-      createSuccessfulToast(toastContainer);
+      createSuccessfulToast(toastContainer, message);
     }
     else{
       createFailedToast(toastContainer, message);
@@ -40,9 +39,9 @@ function createToast(message : PrintResult){
   }
 }
 
-function createSuccessfulToast(toastContainer : Element) : void{
+function createSuccessfulToast(toastContainer : Element, message : PrintResult) : void{
   const span = document.createElement("span");
-  span.textContent = `Printing is successful`;
+  span.textContent = `${message.printer}: ticket sent`;
   span.className = `toast successful-toast js-toast`;
   toastContainer.append(span);
   setTimeout(function(){
@@ -54,6 +53,8 @@ function createSuccessfulToast(toastContainer : Element) : void{
 function createFailedToast(toastContainer : Element, message : PrintResult) : void{
   const span = document.createElement("span");
   span.textContent = `Printing is failed, Reason : ${message.error}`;
+  // ?? triggers only on null or undefined.
+  span.textContent = `${message.printer}: failed to send (${message.error ?? 'Unknown error'})`;
   span.className = `toast failed-toast js-toast`;
   toastContainer.append(span);
 } 
