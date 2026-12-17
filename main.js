@@ -31,7 +31,6 @@ app.on("ready", createWindow);
 const options = {
   silent: true,
   printBackground: false,
-  deviceName: "",
   color: false,
   usePrinterDefaultPageSize: true,
 };
@@ -70,12 +69,15 @@ async function printKitchenTickets(window, kitchenPrinters) {
 }
 
 function printKitchenTicket(window, kitchenPrinter) {
-  const contents = window.webContents;
+  const printOptions = {
+    ...options,
+    deviceName: kitchenPrinter.name,
+  };
 
   options.deviceName = kitchenPrinter.name;
 
   return new Promise((resolve) => {
-    window.webContents.print(options, (success, failureReason) => {
+    window.webContents.print(printOptions, (success, failureReason) => {
       resolve({
         printer: kitchenPrinter.label,
         success: success,
