@@ -41,8 +41,8 @@ ipcMain.handle("send-to-kitchen", async () => {
   let window;
   try {
     window = await createWindowForKitchenTicket();
-    const result = await printKitchenTickets(window, kitchenPrinters);
-    return result;
+    const results = await printKitchenTickets(window, kitchenPrinters);
+    return results;
   } catch (e) {
     return kitchenPrinters.map((kitchenPrinter) => ({
       printer: kitchenPrinter.label,
@@ -61,11 +61,12 @@ async function createWindowForKitchenTicket() {
 }
 
 async function printKitchenTickets(window, kitchenPrinters) {
-  let result = [];
-  kitchenPrinters.forEach(async (kitchenPrinter) => {
-    result.push(await printKitchenTicket(window, kitchenPrinter));
-  });
-  return result;
+  let results = [];
+  for (const kitchenPrinter of kitchenPrinters) {
+    const result = await printKitchenTicket(window, kitchenPrinter);
+    results.push(result);
+  }
+  return results;
 }
 
 function printKitchenTicket(window, kitchenPrinter) {
