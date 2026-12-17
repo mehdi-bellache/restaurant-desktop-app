@@ -11,13 +11,13 @@ interface PrintResult {
 }
 
 
-// apres que le boutton soit disabled je dois changer le style du boutton et meme je peux changer le text du boutton.
-// value ="disable" disabled
 export function setupSendToKitchenButton() : void{
-  const orderKitchen = document.querySelector<HTMLElement>('.js-order-kitchen');
+  const orderKitchen = document.querySelector<HTMLButtonElement>('.js-order-kitchen');
   if(orderKitchen){
+    const oldText = orderKitchen.textContent ;
     orderKitchen.addEventListener('click', async function(){
-      // orderKitchen.disabled = true ;
+      orderKitchen.disabled = true ;
+      orderKitchen.textContent = 'Sending...';
       const results : PrintResult[] = await window.api.sendToKitchen();
       if(results.length === 0){
         let toastContainer = document.querySelector('.js-toast-container') ;
@@ -29,6 +29,8 @@ export function setupSendToKitchenButton() : void{
           createToast(result);
         })
       }
+      orderKitchen.disabled = false ;
+      orderKitchen.textContent = oldText;
     })
   }
 }

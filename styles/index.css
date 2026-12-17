@@ -200,7 +200,7 @@ h1 {
     height:3rem;
 }
 
-.order-btn:hover {
+.order-btn:hover, .order-btn:disabled {
     background-color: #fff;
     color: #000;
     border: 1px solid #000;
