@@ -4,6 +4,11 @@ declare global {
   }
 }
 
+interface PrintResult {
+  printer : string,
+  success : boolean,
+  error : string
+}
 
 // apres que le boutton soit disabled je dois changer le style du boutton et meme je peux changer le text du boutton.
 // value ="disable" disabled
@@ -12,11 +17,10 @@ export function setupSendToKitchenButton() : void{
   if(orderKitchen){
     orderKitchen.addEventListener('click', async function(){
       // orderKitchen.disabled = true ;
-      const result = await window.api.sendToKitchen();
+      const result : PrintResult[] = await window.api.sendToKitchen();
       result.forEach(res =>{
-        console.log(1);
+        createToast(result);
       })
-      createToast(result);
     })
   }
 }
