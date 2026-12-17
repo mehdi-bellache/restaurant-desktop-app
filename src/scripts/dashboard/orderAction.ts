@@ -13,6 +13,9 @@ export function setupSendToKitchenButton() : void{
     orderKitchen.addEventListener('click', async function(){
       // orderKitchen.disabled = true ;
       const result = await window.api.sendToKitchen();
+      result.forEach(res =>{
+        console.log(1);
+      })
       createToast(result);
     })
   }
