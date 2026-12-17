@@ -230,11 +230,12 @@ h1 {
 }
 
 .toast{
-    width:10rem;
+    width:15rem;
     min-height:3rem;
     padding: 5px;
     border-radius: 10px;
     cursor: pointer;
+    flex-shrink: 0;
 }
 
 .successful-toast{
