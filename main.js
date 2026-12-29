@@ -40,7 +40,9 @@ ipcMain.handle("send-to-kitchen", async () => {
   let window;
   try {
     window = await createWindowForKitchenTicket();
-    const results = await printKitchenTickets(window, kitchenPrinters);
+    // const results = await printKitchenTickets(window, kitchenPrinters);
+    // const results = await printKitchenTickets(window, kitchenPrinters);
+    const results = await printKitchenTicketPdf(window, kitchenPrinters);
     return results;
   } catch (e) {
     return kitchenPrinters.map((kitchenPrinter) => ({
@@ -49,12 +51,12 @@ ipcMain.handle("send-to-kitchen", async () => {
       error: String(e),
     }));
   } finally {
-    window?.close();
+    // window?.close();
   }
 });
 
 async function createWindowForKitchenTicket() {
-  const window = new BrowserWindow({ show: false });
+  const window = new BrowserWindow({ show: true });
   await window.loadFile(path.join(__dirname, "kitchenReceipt.html"));
   return window;
 }
@@ -68,6 +70,9 @@ async function printKitchenTickets(window, kitchenPrinters) {
   }
   return results;
 }
+
+const pdfPath = path.join(__dirname, "test.pdf");
+import fs from "node:fs";
 
 function printKitchenTicket(window, kitchenPrinter) {
   const printOptions = {
@@ -85,5 +90,50 @@ function printKitchenTicket(window, kitchenPrinter) {
         error: success ? undefined : failureReason,
       });
     });
+  });
+}
+
+function printKitchenTicketPdf(window, kitchenPrinter) {
+  const pdfOptions = {
+    margins: {
+      top: 0,
+      bottom: 0,
+      left: 0,
+      right: 0,
+    },
+    pageSize: {
+      width: 3.15, // ~80mm (mets 2.28 pour un rouleau de 58mm)
+      height: 3, // hauteur fixe (ex: 11 pouces, ou plus si ton ticket est long)
+    },
+    printBackground: true, // si tu as des fonds colorés/bordures en CSS
+  };
+  return new Promise((resolve) => {
+    window.webContents
+      .printToPDF(pdfOptions)
+      .then((data) => {
+        fs.writeFile(pdfPath, data, (error) => {
+          if (error) {
+            resolve({
+              printer: kitchenPrinter.label,
+              success: false,
+              error: error.message,
+            });
+            return;
+          }
+          console.log(`Wrote PDF successfully to ${pdfPath}`);
+          resolve({
+            printer: kitchenPrinter.label,
+            success: true,
+            error: undefined,
+          });
+        });
+      })
+      .catch((error) => {
+        resolve({
+          printer: kitchenPrinter.label,
+          success: false,
+          error: error.message,
+        });
+      });
   });
 }
