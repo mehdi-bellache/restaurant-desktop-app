@@ -1,6 +1,7 @@
 import electron from "electron";
 import path from "path";
 import url from "url";
+import fs from "node:fs";
 
 import { kitchenPrinters } from "./dist/src/data/printers.js";
 
@@ -40,10 +41,11 @@ ipcMain.handle("send-to-kitchen", async () => {
   let window;
   try {
     window = await createWindowForKitchenTicket();
-    // const results = await printKitchenTickets(window, kitchenPrinters);
-    // const results = await printKitchenTickets(window, kitchenPrinters);
-    const results = await printKitchenTicketPdf(window, kitchenPrinters);
+    // await unwraps the promise.
+    await printKitchenTicketPdf(window, kitchenPrinters);
+    const results = await printKitchenTickets(window, kitchenPrinters);
     return results;
+    // return results;
   } catch (e) {
     return kitchenPrinters.map((kitchenPrinter) => ({
       printer: kitchenPrinter.label,
@@ -51,12 +53,12 @@ ipcMain.handle("send-to-kitchen", async () => {
       error: String(e),
     }));
   } finally {
-    // window?.close();
+    window?.close();
   }
 });
 
 async function createWindowForKitchenTicket() {
-  const window = new BrowserWindow({ show: true });
+  const window = new BrowserWindow({ show: false });
   await window.loadFile(path.join(__dirname, "kitchenReceipt.html"));
   return window;
 }
@@ -71,8 +73,7 @@ async function printKitchenTickets(window, kitchenPrinters) {
   return results;
 }
 
-const pdfPath = path.join(__dirname, "test.pdf");
-import fs from "node:fs";
+const pdfPath = path.join(__dirname, "kitchenTicket.pdf");
 
 function printKitchenTicket(window, kitchenPrinter) {
   const printOptions = {
@@ -93,7 +94,7 @@ function printKitchenTicket(window, kitchenPrinter) {
   });
 }
 
-async function printKitchenTicketPdf(window, kitchenPrinter) {
+async function printKitchenTicketPdf(window) {
   try {
     // we mesure the real height of the content in pixels (96 px = 1 inch)
     const contentHeightPx = await window.webContents.executeJavaScript(
@@ -114,12 +115,10 @@ async function printKitchenTicketPdf(window, kitchenPrinter) {
     const data = await window.webContents.printToPDF(pdfOptions);
     await fs.promises.writeFile(pdfPath, data);
 
-    return { printer: kitchenPrinter.label, success: true };
+    return { success: true };
   } catch (error) {
     return {
-      printer: kitchenPrinter.label,
       success: false,
-      error: error.message,
     };
   }
 }
