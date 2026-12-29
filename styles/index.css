@@ -247,3 +247,15 @@ h1 {
     background-color: red;
     color: #fff;
 }
+
+.payment-container{
+    position: fixed;
+    background-color: transparent;
+    z-index: 1000;
+    top: 3rem;
+    right: 50%;
+}
+
+.payment-step-1{
+    visibility: hidden;
+}
