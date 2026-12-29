@@ -93,47 +93,33 @@ function printKitchenTicket(window, kitchenPrinter) {
   });
 }
 
-function printKitchenTicketPdf(window, kitchenPrinter) {
-  const pdfOptions = {
-    margins: {
-      top: 0,
-      bottom: 0,
-      left: 0,
-      right: 0,
-    },
-    pageSize: {
-      width: 3.15, // ~80mm (mets 2.28 pour un rouleau de 58mm)
-      height: 3, // hauteur fixe (ex: 11 pouces, ou plus si ton ticket est long)
-    },
-    printBackground: true, // si tu as des fonds colorés/bordures en CSS
-  };
-  return new Promise((resolve) => {
-    window.webContents
-      .printToPDF(pdfOptions)
-      .then((data) => {
-        fs.writeFile(pdfPath, data, (error) => {
-          if (error) {
-            resolve({
-              printer: kitchenPrinter.label,
-              success: false,
-              error: error.message,
-            });
-            return;
-          }
-          console.log(`Wrote PDF successfully to ${pdfPath}`);
-          resolve({
-            printer: kitchenPrinter.label,
-            success: true,
-            error: undefined,
-          });
-        });
-      })
-      .catch((error) => {
-        resolve({
-          printer: kitchenPrinter.label,
-          success: false,
-          error: error.message,
-        });
-      });
-  });
+async function printKitchenTicketPdf(window, kitchenPrinter) {
+  try {
+    // we mesure the real height of the content in pixels (96 px = 1 inch)
+    const contentHeightPx = await window.webContents.executeJavaScript(
+      "document.documentElement.scrollHeight",
+    );
+    const contentHeightInches = contentHeightPx / 96;
+
+    // 2. Add a small safety margin (0.2 inches)
+    const pdfOptions = {
+      margins: { top: 0, bottom: 0, left: 0, right: 0 },
+      pageSize: {
+        width: 3.15, // ~80mm
+        height: Math.max(contentHeightInches + 0.2, 1), // minimum 1 inch
+      },
+      printBackground: true,
+    };
+
+    const data = await window.webContents.printToPDF(pdfOptions);
+    await fs.promises.writeFile(pdfPath, data);
+
+    return { printer: kitchenPrinter.label, success: true };
+  } catch (error) {
+    return {
+      printer: kitchenPrinter.label,
+      success: false,
+      error: error.message,
+    };
+  }
 }
