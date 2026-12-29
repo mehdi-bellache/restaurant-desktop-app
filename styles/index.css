@@ -256,6 +256,9 @@ h1 {
     right: 50%;
 }
 
-.payment-step-1{
+.hide-element{
     visibility: hidden;
+}
+
+.payment-step-1{
 }

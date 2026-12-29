@@ -73,3 +73,14 @@ export function setupToasts() : void{
     toast?.remove();
   })
 }
+
+
+export function setupPay() : void {
+  const orderPay = document.querySelector<HTMLElement>('.js-order-pay');
+  
+  orderPay?.addEventListener('click', () => {
+    const element = document.querySelector<HTMLElement>('.payment-step-1');
+    element?.classList.remove("hide-element");
+
+  })
+}
