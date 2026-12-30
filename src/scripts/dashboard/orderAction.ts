@@ -79,8 +79,9 @@ export function setupPay() : void {
   const orderPay = document.querySelector<HTMLElement>('.js-order-pay');
   
   orderPay?.addEventListener('click', () => {
-    const element = document.querySelector<HTMLElement>('.payment-step-1');
-    element?.classList.remove("hide-element");
+    const paymentModal = document.querySelector<HTMLElement>('.js-payment-modal');
+    paymentModal?.classList.remove("hide-element");
+    paymentModal?.classList.add("add-element");
 
   })
 }

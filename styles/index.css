@@ -17,7 +17,7 @@ body{
 }
 
 .firstPart{
-    align-self: flex-start
+    align-self: flex-start;
 }
 
 .menu-types{
@@ -248,17 +248,40 @@ h1 {
     color: #fff;
 }
 
-.payment-container{
+
+.payment-modal{
+    width: 100%;
     position: fixed;
-    background-color: transparent;
-    z-index: 1000;
-    top: 3rem;
-    right: 50%;
+    top:0;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.payment-options{
+    height: 100vh;
+    width: inherit;
 }
 
 .hide-element{
-    visibility: hidden;
+    display: none;
 }
 
-.payment-step-1{
+.add-element{
+    background-color: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.option-btns{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+.option-btn{
+    display: inline-block;
+    width:3rem;
+    min-height: 2rem;
+    cursor: pointer;
 }
