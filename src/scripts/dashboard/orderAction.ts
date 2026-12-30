@@ -81,7 +81,15 @@ export function setupPay() : void {
   orderPay?.addEventListener('click', () => {
     const paymentModal = document.querySelector<HTMLElement>('.js-payment-modal');
     paymentModal?.classList.remove("hide-element");
-    paymentModal?.classList.add("add-element");
 
   })
+
+  // I can put this one in another function.
+  const cancelButton = document.querySelector<HTMLElement>('.js-cancel-btn');
+  cancelButton?.addEventListener('click', () =>{
+    const paymentModal = document.querySelector<HTMLElement>('.js-payment-modal');
+    paymentModal?.classList.add("hide-element");
+
+})
+
 }

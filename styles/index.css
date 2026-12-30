@@ -257,15 +257,12 @@ h1 {
     display: flex;
     align-items: center;
     justify-content: center;
+    background-color: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
 }
 
 .hide-element{
     display: none;
-}
-
-.add-element{
-    background-color: rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(10px);
 }
 
 .payment-options{
