@@ -259,11 +259,6 @@ h1 {
     justify-content: center;
 }
 
-.payment-options{
-    height: 100vh;
-    width: inherit;
-}
-
 .hide-element{
     display: none;
 }
@@ -273,6 +268,16 @@ h1 {
     backdrop-filter: blur(10px);
 }
 
+.payment-options{
+    height: 100vh;
+    width: inherit;
+}
+
+.options-title{
+    text-align: center;
+    margin:3rem;
+}
+
 .option-btns{
     display: flex;
     align-items: center;
@@ -280,8 +285,11 @@ h1 {
 }
 
 .option-btn{
-    display: inline-block;
-    width:3rem;
-    min-height: 2rem;
+    padding: 10px 20px;
     cursor: pointer;
+    border-radius: 10px;
+    border: none;
+    background-color: #000;
+    color: #fff;
+    font-size:1.2rem;
 }
