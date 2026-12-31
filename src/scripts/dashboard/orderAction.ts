@@ -90,6 +90,36 @@ export function setupPay() : void {
     const paymentModal = document.querySelector<HTMLElement>('.js-payment-modal');
     paymentModal?.classList.add("hide-element");
 
-})
+  })
 
+  const cashButton = document.querySelector('.js-cash-btn') as HTMLElement;
+  cashButton?.addEventListener('click', () =>{
+    const cashPaymentConfirmation = document.querySelector('.js-cash-payment-confirmation') as HTMLElement;
+    console.log(cashPaymentConfirmation);
+    if(cashPaymentConfirmation){
+      cashPaymentConfirmation.innerHTML = generatePaymentConfirmation("Cash");
+    }
+  })
+
+  const cardButton = document.querySelector('.js-card-btn') as HTMLElement;
+  cardButton?.addEventListener('click', () =>{
+    const cardPaymentConfirmation = document.querySelector('.js-card-payment-confirmation') as HTMLElement;
+    console.log(cardPaymentConfirmation);
+    if(cardPaymentConfirmation){
+      cardPaymentConfirmation.innerHTML = generatePaymentConfirmation("Card");
+    }
+  })
+
+}
+
+function generatePaymentConfirmation(paymentMethod : string){
+  return `
+    <div>
+      <h2> You selected ${paymentMethod}, Please confirm the payment of 50$</h2>
+      <div>
+        <button>Yes</button>
+        <button>Back</button>
+      </div>
+    </div>
+  `;
 }
