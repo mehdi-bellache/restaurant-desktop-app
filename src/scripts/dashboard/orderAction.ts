@@ -90,7 +90,6 @@ export function setupPay() : void {
 }
 
 function setupCancelPayment(){
-  // I can put this one in another function.
   const cancelButton = document.querySelector<HTMLElement>('.js-cancel-btn');
   cancelButton?.addEventListener('click', () =>{
     const paymentModal = document.querySelector<HTMLElement>('.js-payment-modal');
@@ -102,9 +101,10 @@ function setupCancelPayment(){
 function setupCashPayment(){
   const cashButton = document.querySelector('.js-cash-btn') as HTMLElement;
   cashButton?.addEventListener('click', () =>{
-    const cashPaymentConfirmation = document.querySelector('.js-payment-confirmation') as HTMLElement;
-    if(cashPaymentConfirmation){
-      cashPaymentConfirmation.innerHTML = generatePaymentConfirmation("Cash");
+    const paymentConfirmation = document.querySelector('.js-payment-confirmation') as HTMLElement;
+    if(paymentConfirmation){
+      paymentConfirmation.innerHTML = generatePaymentConfirmation("Cash");
+      setupBackPayment();
     }
   })
   
@@ -113,20 +113,34 @@ function setupCashPayment(){
 function setupCardPayment(){
   const cardButton = document.querySelector('.js-card-btn') as HTMLElement;
   cardButton?.addEventListener('click', () =>{
-    const cardPaymentConfirmation = document.querySelector('.js-payment-confirmation') as HTMLElement;
-    if(cardPaymentConfirmation){
-      cardPaymentConfirmation.innerHTML = generatePaymentConfirmation("Card");
+    const paymentConfirmation = document.querySelector('.js-payment-confirmation') as HTMLElement;
+    if(paymentConfirmation){
+      paymentConfirmation.innerHTML = generatePaymentConfirmation("Card");
+      setupBackPayment();
     }
   })
 
 }
 
-function generatePaymentConfirmation(paymentMethod : string){
+function generatePaymentConfirmation(paymentMethod : string) : string{
   return `
     <h2 class="confirmation-title"> You selected ${paymentMethod}, Please confirm the payment of 50$</h2>
     <div class="confirmation-btns">
       <button class="confirmation-btn yes-btn">Yes</button>
-      <button class="confirmation-btn back-btn">Back</button>
+      <button class="confirmation-btn back-btn js-back-btn">Back</button>
     </div>
   `;
+}
+
+
+
+function setupBackPayment(){
+  const backButton = document.querySelector('.js-back-btn') as HTMLElement;
+  backButton.addEventListener('click', () => {
+    const paymentConfirmation = document.querySelector('.js-payment-confirmation') as HTMLElement;
+    console.log(paymentConfirmation);
+    if(paymentConfirmation){
+      paymentConfirmation.innerHTML = ``;
+    }
+  })
 }
