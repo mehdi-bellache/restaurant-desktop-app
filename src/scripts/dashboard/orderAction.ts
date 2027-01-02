@@ -103,7 +103,6 @@ function setupCashPayment(){
   const cashButton = document.querySelector('.js-cash-btn') as HTMLElement;
   cashButton?.addEventListener('click', () =>{
     const cashPaymentConfirmation = document.querySelector('.js-payment-confirmation') as HTMLElement;
-    console.log(cashPaymentConfirmation);
     if(cashPaymentConfirmation){
       cashPaymentConfirmation.innerHTML = generatePaymentConfirmation("Cash");
     }
@@ -115,7 +114,6 @@ function setupCardPayment(){
   const cardButton = document.querySelector('.js-card-btn') as HTMLElement;
   cardButton?.addEventListener('click', () =>{
     const cardPaymentConfirmation = document.querySelector('.js-payment-confirmation') as HTMLElement;
-    console.log(cardPaymentConfirmation);
     if(cardPaymentConfirmation){
       cardPaymentConfirmation.innerHTML = generatePaymentConfirmation("Card");
     }
@@ -125,10 +123,20 @@ function setupCardPayment(){
 
 function generatePaymentConfirmation(paymentMethod : string){
   return `
-    <h2> You selected ${paymentMethod}, Please confirm the payment of 50$</h2>
-    <div>
-      <button>Yes</button>
-      <button>Back</button>
+    <h2 class="confirmation-title"> You selected ${paymentMethod}, Please confirm the payment of 50$</h2>
+    <div class="confirmation-btns">
+      <button class="confirmation-btn yes-btn">Yes</button>
+      <button class="confirmation-btn back-btn">Back</button>
     </div>
   `;
 }
+            // <h2 class="options-title">How would you like to pay?</h2>
+
+
+// <div class="option-btns">
+//                 <button class="option-btn cash-btn js-cash-btn">Cash</button>
+//                 <button class="option-btn card-btn js-card-btn">Card</button>
+//                 <button class="option-btn cancel-btn js-cancel-btn">Cancel</button>
+//             </div>
+//         </div>
+//         <div class="payment-confirmation js-payment-confirmation"></div>
