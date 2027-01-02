@@ -27,22 +27,22 @@ function calculateTotalWithTaxCents(order : OrderItem[]){
 }
 
 export function renderOrderSummary(){
-  let container = document.querySelector<HTMLElement>('.js-order-ht-price');
+  let container = document.querySelector('.js-order-ht-price') as HTMLElement;
   if(container){
     container.innerHTML = `${formatCurrency(calculateSubtotalCents(order))}`;
   }
-  container = document.querySelector<HTMLElement>('.js-order-vat-name');
+  container = document.querySelector('.js-order-vat-name') as HTMLElement;
 
   if(container){
     container.innerHTML =  `VAT (${config.taxRate * 100}%) :` ;
   }
 
-   container = document.querySelector<HTMLElement>('.js-order-vat-price');
+   container = document.querySelector('.js-order-vat-price') as HTMLElement;
   if(container){
     container.innerHTML = `${formatCurrency(calculateTaxCents(order))}`;
   }
 
-  container = document.querySelector<HTMLElement>('.js-order-total-price');
+  container = document.querySelector('.js-order-total-price') as HTMLElement;
   if(container){
     container.innerHTML = `${formatCurrency(calculateTotalWithTaxCents(order))}`;
   }

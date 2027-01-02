@@ -126,16 +126,15 @@ function setupCardPayment(){
 }
 
 function generatePaymentConfirmation(paymentMethod : string) : string{
+  const container = document.querySelector('.js-order-total-price') as HTMLElement;
   return `
-    <h2 class="confirmation-title"> You selected ${paymentMethod}, Please confirm the payment of 50$</h2>
+    <h2 class="confirmation-title"> You selected ${paymentMethod}, Please confirm the payment of ${container.textContent}</h2>
     <div class="confirmation-btns">
-      <button class="confirmation-btn yes-btn">Yes</button>
+      <button class="confirmation-btn confirm-btn js-confirm-btn">Confirm</button>
       <button class="confirmation-btn back-btn js-back-btn">Back</button>
     </div>
   `;
 }
-
-
 
 function setupBackPayment(){
   const backButton = document.querySelector('.js-back-btn') as HTMLElement;
@@ -146,3 +145,41 @@ function setupBackPayment(){
     }
   })
 }
+
+
+function setupConfirmPayment(){
+  const confirmButton = document.querySelector('.js-confirm-btn') as HTMLElement;
+  confirmButton.addEventListener('click', () => {
+    document.querySelector('.js-payment-done')
+    generatePaymentDone();
+  })
+}
+
+function generatePaymentDone() : string{
+  return `
+    <h2 class="payment-done-title">Payment Confirmed !</h2>
+    <div class="payment-done-btns">
+      <button class="done-btn print-btn js-print-btn">Print Ticket</button>
+      <button class="done-btn return-btn js-return-btn">Return to main menu</button>
+    </div>
+  `;
+}
+
+// when confirming two button will be shown, all the other buttons should be desactivated
+// it's not good to try and desactivate all the buttons
+// maybe it's better to hide all the buttons.
+
+// function generate
+
+// the message should be :
+// Payment confirmed 
+// button one : Print ticket.
+// button two : return to
+
+// <div class="payment-done">
+//     <h2 class="payment-done-title">Payment Confirmed!</h2>
+//     <div class="payment-done-btns">
+//       <button class="done-btn print-btn js-print-btn">Print Ticket</button>
+//       <button class="done-btn return-btn js-return-btn">Return to main menu</button>
+//     </div>
+//   </div>
