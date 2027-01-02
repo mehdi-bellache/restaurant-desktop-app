@@ -84,6 +84,12 @@ export function setupPay() : void {
 
   })
 
+  setupCancelPayment();
+  setupCardPayment();
+  setupCashPayment();
+}
+
+function setupCancelPayment(){
   // I can put this one in another function.
   const cancelButton = document.querySelector<HTMLElement>('.js-cancel-btn');
   cancelButton?.addEventListener('click', () =>{
@@ -91,19 +97,24 @@ export function setupPay() : void {
     paymentModal?.classList.add("hide-element");
 
   })
+}
 
+function setupCashPayment(){
   const cashButton = document.querySelector('.js-cash-btn') as HTMLElement;
   cashButton?.addEventListener('click', () =>{
-    const cashPaymentConfirmation = document.querySelector('.js-cash-payment-confirmation') as HTMLElement;
+    const cashPaymentConfirmation = document.querySelector('.js-payment-confirmation') as HTMLElement;
     console.log(cashPaymentConfirmation);
     if(cashPaymentConfirmation){
       cashPaymentConfirmation.innerHTML = generatePaymentConfirmation("Cash");
     }
   })
+  
+}
 
+function setupCardPayment(){
   const cardButton = document.querySelector('.js-card-btn') as HTMLElement;
   cardButton?.addEventListener('click', () =>{
-    const cardPaymentConfirmation = document.querySelector('.js-card-payment-confirmation') as HTMLElement;
+    const cardPaymentConfirmation = document.querySelector('.js-payment-confirmation') as HTMLElement;
     console.log(cardPaymentConfirmation);
     if(cardPaymentConfirmation){
       cardPaymentConfirmation.innerHTML = generatePaymentConfirmation("Card");
@@ -114,12 +125,10 @@ export function setupPay() : void {
 
 function generatePaymentConfirmation(paymentMethod : string){
   return `
+    <h2> You selected ${paymentMethod}, Please confirm the payment of 50$</h2>
     <div>
-      <h2> You selected ${paymentMethod}, Please confirm the payment of 50$</h2>
-      <div>
-        <button>Yes</button>
-        <button>Back</button>
-      </div>
+      <button>Yes</button>
+      <button>Back</button>
     </div>
   `;
 }
