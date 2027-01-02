@@ -81,7 +81,10 @@ export function setupPay() : void {
   orderPay?.addEventListener('click', () => {
     const paymentModal = document.querySelector<HTMLElement>('.js-payment-modal');
     paymentModal?.classList.remove("hide-element");
-
+    const paymentConfirmation = document.querySelector('.js-payment-confirmation') as HTMLElement;
+    if(paymentConfirmation){
+      paymentConfirmation.innerHTML = ``;
+    }
   })
 
   setupCancelPayment();
@@ -138,7 +141,6 @@ function setupBackPayment(){
   const backButton = document.querySelector('.js-back-btn') as HTMLElement;
   backButton.addEventListener('click', () => {
     const paymentConfirmation = document.querySelector('.js-payment-confirmation') as HTMLElement;
-    console.log(paymentConfirmation);
     if(paymentConfirmation){
       paymentConfirmation.innerHTML = ``;
     }
