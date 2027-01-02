@@ -130,13 +130,3 @@ function generatePaymentConfirmation(paymentMethod : string){
     </div>
   `;
 }
-            // <h2 class="options-title">How would you like to pay?</h2>
-
-
-// <div class="option-btns">
-//                 <button class="option-btn cash-btn js-cash-btn">Cash</button>
-//                 <button class="option-btn card-btn js-card-btn">Card</button>
-//                 <button class="option-btn cancel-btn js-cancel-btn">Cancel</button>
-//             </div>
-//         </div>
-//         <div class="payment-confirmation js-payment-confirmation"></div>

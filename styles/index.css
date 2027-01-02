@@ -291,3 +291,24 @@ h1 {
     color: #fff;
     font-size:1.2rem;
 }
+
+.confirmation-title{
+    margin: 2rem;
+}
+
+.confirmation-btns{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+
+.confirmation-btn{
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 10px;
+    border: none;
+    background-color: #000;
+    color: #fff;
+    font-size:1.2rem;
+}
